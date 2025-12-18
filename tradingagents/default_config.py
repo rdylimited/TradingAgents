@@ -9,10 +9,10 @@ DEFAULT_CONFIG = {
         "dataflows/data_cache",
     ),
     # LLM settings
-    "llm_provider": "openai",
+    "llm_provider": "openai",  # Options: openai, anthropic, google, ollama, openrouter, vllm
     "deep_think_llm": "o4-mini",
     "quick_think_llm": "gpt-4o-mini",
-    "backend_url": "https://api.openai.com/v1",
+    "backend_url": "https://api.openai.com/v1",  # For vLLM: http://10.10.10.20:8000/v1 (your rdy-vllm server)
     # Debate and discussion settings
     "max_debate_rounds": 1,
     "max_risk_discuss_rounds": 1,
@@ -24,10 +24,13 @@ DEFAULT_CONFIG = {
         "technical_indicators": "yfinance",  # Options: yfinance, alpha_vantage, local
         "fundamental_data": "alpha_vantage", # Options: openai, alpha_vantage, local
         "news_data": "alpha_vantage",        # Options: openai, alpha_vantage, google, local
+        "options_flow_data": "unusual_whales",  # Options: unusual_whales
+        "trading_signals": "tradingview",    # Options: tradingview
     },
     # Tool-level configuration (takes precedence over category-level)
     "tool_vendors": {
         # Example: "get_stock_data": "alpha_vantage",  # Override category default
         # Example: "get_news": "openai",               # Override category default
+        # Example: "get_insider_transactions": "unusual_whales",  # Use Unusual Whales for insider data
     },
 }

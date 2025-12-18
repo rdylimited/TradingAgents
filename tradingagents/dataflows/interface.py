@@ -16,6 +16,15 @@ from .alpha_vantage import (
     get_news as get_alpha_vantage_news
 )
 from .alpha_vantage_common import AlphaVantageRateLimitError
+# TradingView integration
+from .tradingview import get_tradingview_signals
+# Unusual Whales integration
+from .unusual_whales import (
+    get_unusual_whales_options_flow,
+    get_unusual_whales_darkpool,
+    get_unusual_whales_insider_trades,
+    get_unusual_whales_market_sentiment
+)
 
 # Configuration and routing logic
 from .config import get_config
@@ -51,6 +60,20 @@ TOOLS_CATEGORIES = {
             "get_insider_sentiment",
             "get_insider_transactions",
         ]
+    },
+    "options_flow_data": {
+        "description": "Options flow, dark pool, and unusual activity",
+        "tools": [
+            "get_options_flow",
+            "get_darkpool_data",
+            "get_options_sentiment"
+        ]
+    },
+    "trading_signals": {
+        "description": "TradingView chart signals and alerts",
+        "tools": [
+            "get_tradingview_signals"
+        ]
     }
 }
 
@@ -58,7 +81,9 @@ VENDOR_LIST = [
     "local",
     "yfinance",
     "openai",
-    "google"
+    "google",
+    "unusual_whales",
+    "tradingview"
 ]
 
 # Mapping of methods to their vendor-specific implementations
@@ -113,6 +138,21 @@ VENDOR_METHODS = {
         "alpha_vantage": get_alpha_vantage_insider_transactions,
         "yfinance": get_yfinance_insider_transactions,
         "local": get_finnhub_company_insider_transactions,
+        "unusual_whales": get_unusual_whales_insider_trades,
+    },
+    # options_flow_data
+    "get_options_flow": {
+        "unusual_whales": get_unusual_whales_options_flow,
+    },
+    "get_darkpool_data": {
+        "unusual_whales": get_unusual_whales_darkpool,
+    },
+    "get_options_sentiment": {
+        "unusual_whales": get_unusual_whales_market_sentiment,
+    },
+    # trading_signals
+    "get_tradingview_signals": {
+        "tradingview": get_tradingview_signals,
     },
 }
 

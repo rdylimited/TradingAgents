@@ -204,6 +204,44 @@ print(decision)
 
 You can view the full list of configurations in `tradingagents/default_config.py`.
 
+## 🆕 Extended Integrations
+
+This fork includes additional integrations for enhanced trading analysis:
+
+### 🐋 Unusual Whales Integration
+Access institutional-grade options flow and dark pool data:
+- Unusual options activity and large institutional bets
+- Dark pool block trades and off-exchange activity
+- Market sentiment and put/call ratio analysis
+- Insider and congressional trading data
+
+### 📊 TradingView Signals
+Incorporate your custom TradingView chart alerts:
+- Webhook receiver for real-time chart signals
+- Technical indicator triggers (RSI, MACD, etc.)
+- Strategy alerts and pattern recognition
+- Seamless integration with analyst workflow
+
+### 🖥️ vLLM Local Server Support
+Run LLMs locally on your own GPU infrastructure:
+- OpenAI-compatible API endpoint
+- Full privacy and control over inference
+- No external API costs
+- Supports any vLLM-compatible model
+
+### 🤖 New Options Flow Analyst
+A specialized analyst that combines:
+- Unusual Whales options flow and dark pool data
+- TradingView technical signals
+- Institutional positioning analysis
+- Market sentiment and risk indicators
+
+**Quick Start**: See [QUICKSTART.md](./QUICKSTART.md) for a 10-minute setup guide.
+
+**Full Documentation**: Check [INTEGRATION_GUIDE.md](./INTEGRATION_GUIDE.md) for detailed setup instructions.
+
+**Example Usage**: Run [example_vllm_unusualwhales_tradingview.py](./example_vllm_unusualwhales_tradingview.py) to see it in action.
+
 ## Contributing
 
 We welcome contributions from the community! Whether it's fixing a bug, improving documentation, or suggesting a new feature, your input helps make this project better. If you are interested in this line of research, please consider joining our open-source financial AI research community [Tauric Research](https://tauric.ai/).
